@@ -1,0 +1,25 @@
+# FashionFlow deploy copy — never commit secrets or build output.
+# Real .env files hold DATABASE_URL, JWT_SECRET, Gmail App Password and
+# Cloudinary secrets. Only the .env.example templates are committed.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+node_modules/
+**/node_modules/
+
+dist/
+frontend/dist/
+
+# Locally uploaded product images (live images belong on Cloudinary)
+uploads/
+backend/uploads/
+
+# Logs and OS junk
+*.log
+.DS_Store
+Thumbs.db
+*.zip
