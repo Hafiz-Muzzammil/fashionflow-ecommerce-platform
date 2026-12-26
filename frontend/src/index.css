@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FashionFlow base — Inter, warm neutrals, thin lines. No gradients. */
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+::selection { background: #0F766E; color: #fff; }
+
+/* Small uppercase section label (Chanel rule) */
+.label { @apply text-xs font-medium uppercase tracking-[0.12em] text-muted; }
+
+/* Primary / secondary buttons — 2px radius, 44px touch target */
+.btn-primary { @apply inline-flex items-center justify-center gap-2 bg-accent text-white font-medium rounded-sm px-6 h-11 hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 bg-white text-ink font-medium rounded-sm px-6 h-11 border border-ink hover:bg-surface transition-colors; }
+.btn-ghost { @apply inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-accent; }
+
+/* Hero entrance — one subtle fade-up, staggered. Off for reduced motion. */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-fade { animation: hero-fade-up 0.7s ease-out both; }
+.hero-fade-1 { animation-delay: 0.05s; }
+.hero-fade-2 { animation-delay: 0.15s; }
+.hero-fade-3 { animation-delay: 0.25s; }
+.hero-fade-4 { animation-delay: 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade { animation: none; }
+}
+
+.input { @apply w-full h-11 px-3 border border-line rounded-sm bg-white text-[15px] outline-none focus:border-accent placeholder:text-muted; }
+.select { @apply h-11 px-3 border border-line rounded-sm bg-white text-sm outline-none focus:border-accent; }
+
+/* Print: only the invoice is visible — everything else on the page hides.
+   The invoice itself is `hidden print:block` in the component, so it never
+   shows on screen. No paid library; just window.print(). */
+@media print {
+  body * { visibility: hidden; }
+  #print-invoice, #print-invoice * { visibility: visible; }
+  #print-invoice { position: absolute; left: 0; top: 0; width: 100%; }
+}
