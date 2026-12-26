@@ -1,0 +1,50 @@
+# FashionFlow backend — Render Blueprint (free tier only, no paid plan).
+# Deploy steps: docs/DEPLOY-FREE.md
+# Render sets PORT automatically — do NOT set PORT here or in the dashboard.
+# Every secret below uses `sync: false`: Render asks for the value when you
+# create the service, and the real value never lives in this file or in git.
+services:
+  - type: web
+    name: fashionflow-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Neon Postgres connection string (Step 1 of docs/DEPLOY-FREE.md).
+      # Must end with ?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Long random string you generate yourself (Step 3). Never reuse an
+      # example value and never commit the real one.
+      - key: JWT_SECRET
+        sync: false
+      # Exact Cloudflare Pages URL, no trailing slash, e.g.
+      # https://fashionflow.pages.dev  (filled in at Step 6, after the
+      # frontend exists — put a placeholder like http://localhost:5173 first)
+      - key: CORS_ORIGIN
+        sync: false
+      # Gmail address that SENDS order-notification emails (Step 7).
+      # Leave blank to keep email off; the Admin bell still works.
+      - key: EMAIL_USER
+        sync: false
+      # Gmail App Password (16 characters, needs 2-Step Verification) —
+      # NOT the normal Gmail password. See docs/NOTIFICATIONS.md.
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      # Address where order notifications ARRIVE (the owner's inbox).
+      - key: NOTIFY_EMAIL
+        sync: false
+      # Cloudinary free account (Step 4) so product images survive Render
+      # restarts. Without these, uploaded images vanish when the free
+      # service restarts/sleeps.
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
