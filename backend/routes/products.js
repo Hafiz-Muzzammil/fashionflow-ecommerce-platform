@@ -167,6 +167,7 @@ router.get('/', async (req, res, next) => {
 
     const listRes = await query(
       `SELECT p.*, c."Name" AS "CategoryName", c."Slug" AS "CategorySlug",
+              (SELECT pc."Slug" FROM "Categories" pc WHERE pc."CategoryId" = c."ParentCategoryId") AS "ParentCategorySlug",
               (SELECT i."ImageUrl" FROM "ProductImages" i WHERE i."ProductId" = p."ProductId"
                ORDER BY i."DisplayOrder" LIMIT 1) AS "ImageUrl",
               (SELECT i."ImageUrl" FROM "ProductImages" i WHERE i."ProductId" = p."ProductId"
@@ -191,7 +192,9 @@ router.get('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   try {
     const product = await query(
-      `SELECT p.*, c."Name" AS "CategoryName" FROM "Products" p
+      `SELECT p.*, c."Name" AS "CategoryName", c."Slug" AS "CategorySlug",
+              (SELECT pc."Slug" FROM "Categories" pc WHERE pc."CategoryId" = c."ParentCategoryId") AS "ParentCategorySlug"
+       FROM "Products" p
        JOIN "Categories" c ON c."CategoryId" = p."CategoryId" WHERE p."ProductId" = $1`,
       [req.params.id]
     );
