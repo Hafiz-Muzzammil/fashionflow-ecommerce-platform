@@ -37,6 +37,10 @@ const load = (key, fallback) => {
 const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full/blocked */ } };
 
 // --- Normalisation: API (PascalCase) -> seed shape used by every page ---
+const normalizeVariant = (v) => ({
+  id: v.VariantId, size: v.Size, colour: v.Colour, hex: v.ColourHex || '#111111',
+  sku: v.SKU, price: Number(v.Price), stock: Number(v.StockQty),
+});
 const normalizeProduct = (row) => ({
   id: row.ProductId,
   name: row.Name,
@@ -49,17 +53,13 @@ const normalizeProduct = (row) => ({
   rating: Number(row.AverageRating || 0),
   reviews: Number(row.ReviewCount || 0),
   description: row.Description || '',
-  images: row.ImageUrl ? [row.ImageUrl] : [],
+  images: [row.ImageUrl, row.SecondImageUrl].filter(Boolean),
   featured: !!row.IsFeatured,
   bestseller: !!row.IsBestSeller,
   isNew: !!row.IsNewArrival,
   stock: Number(row.StockQty || 0),
-  variants: [],
+  variants: (row.Variants || []).map(normalizeVariant),
   _detailLoaded: false,
-});
-const normalizeVariant = (v) => ({
-  id: v.VariantId, size: v.Size, colour: v.Colour, hex: v.ColourHex || '#111111',
-  sku: v.SKU, price: Number(v.Price), stock: Number(v.StockQty),
 });
 const normalizeProductDetail = (d) => ({
   ...normalizeProduct(d),
