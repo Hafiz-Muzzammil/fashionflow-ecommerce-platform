@@ -145,7 +145,7 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl font-semibold mt-2">Eid Collection — flat 20% off with code EID20</h2>
             <p className="text-muted text-sm mt-2">On orders over Rs 3,000. Apply the code at checkout.</p>
           </div>
-          <Link to="/shop?category=eastern" className="btn-primary shrink-0">Shop Eid collection</Link>
+          <Link to="/shop?category=eastern-wear" className="btn-primary shrink-0">Shop Eid collection</Link>
         </div>
       </section>
 
@@ -156,7 +156,7 @@ export default function Home() {
           <p className="label">The lookbook</p>
           <h2 className="text-2xl md:text-3xl font-semibold mt-2">Made for real life in Pakistan</h2>
           <p className="text-muted mt-4 leading-relaxed">Breathable lawn for summer, warm fleece for winter, and eastern wear cut for comfort — not just for photos. Every piece is checked for stitching, shrinkage and colour fastness before it ships.</p>
-          <Link to="/shop?category=winter" className="btn-secondary mt-6">Explore winter wear</Link>
+          <Link to="/shop?category=winter-wear" className="btn-secondary mt-6">Explore winter wear</Link>
         </div>
       </section>
 

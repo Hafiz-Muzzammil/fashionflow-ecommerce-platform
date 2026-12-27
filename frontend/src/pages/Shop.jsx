@@ -33,7 +33,7 @@ export default function Shop() {
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => {
-      if (category && category !== 'sale' && p.category !== category) return false;
+      if (category && category !== 'sale' && p.category !== category && p.parentCategory !== category) return false;
       if (category === 'sale' && !p.originalPrice) return false;
       if (q && !(p.name + ' ' + p.description).toLowerCase().includes(q)) return false;
       if (p.price > maxPrice) return false;
@@ -46,7 +46,7 @@ export default function Shop() {
     if (sort === 'popular') list = [...list].sort((a, b) => b.reviews - a.reviews);
     if (sort === 'newest') list = [...list].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
     return list;
-  }, [category, q, maxPrice, size, colour, sort]);
+  }, [products, category, q, maxPrice, size, colour, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
