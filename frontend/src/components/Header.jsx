@@ -7,8 +7,8 @@ const NAV = [
   { to: '/shop?category=men', label: 'Men' },
   { to: '/shop?category=women', label: 'Women' },
   { to: '/shop?category=kids', label: 'Kids' },
-  { to: '/shop?category=eastern', label: 'Eastern' },
-  { to: '/shop?category=winter', label: 'Winter' },
+  { to: '/shop?category=eastern-wear', label: 'Eastern' },
+  { to: '/shop?category=winter-wear', label: 'Winter' },
   { to: '/shop?category=sale', label: 'Sale' },
 ];
 
