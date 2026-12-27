@@ -168,7 +168,16 @@ router.get('/', async (req, res, next) => {
     const listRes = await query(
       `SELECT p.*, c."Name" AS "CategoryName", c."Slug" AS "CategorySlug",
               (SELECT i."ImageUrl" FROM "ProductImages" i WHERE i."ProductId" = p."ProductId"
-               ORDER BY i."DisplayOrder" LIMIT 1) AS "ImageUrl"
+               ORDER BY i."DisplayOrder" LIMIT 1) AS "ImageUrl",
+              (SELECT i."ImageUrl" FROM "ProductImages" i WHERE i."ProductId" = p."ProductId"
+               ORDER BY i."DisplayOrder" LIMIT 1 OFFSET 1) AS "SecondImageUrl",
+              COALESCE((SELECT json_agg(json_build_object(
+                         'VariantId', v."VariantId", 'Size', v."Size", 'Colour', v."Colour",
+                         'ColourHex', v."ColourHex", 'SKU', v."SKU", 'Price', v."Price",
+                         'StockQty', v."StockQty") ORDER BY v."VariantId")
+                        FROM "ProductVariants" v
+                        WHERE v."ProductId" = p."ProductId" AND v."IsActive" = true),
+                       '[]'::json) AS "Variants"
        FROM "Products" p JOIN "Categories" c ON c."CategoryId" = p."CategoryId" ${whereSql}
        ORDER BY ${orderBy} LIMIT $${params.length + 2} OFFSET $${params.length + 1}`,
       [...params, offset, pageSize]
